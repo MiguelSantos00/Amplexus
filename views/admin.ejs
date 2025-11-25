@@ -1,0 +1,164 @@
+<%- include('partials/header') %>
+
+<main class="admin">
+  <h1>Applicants</h1>
+
+  <% if (applicants && applicants.length) { %>
+    <table class="app-table" style="width:100%; border-collapse:collapse">
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Email</th>
+          <th>Telefone</th>
+          <th>CV</th>
+          <th>Data</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% applicants.forEach(a => { %>
+          <% const cartaEnc = encodeURIComponent(a.carta || ''); %>
+          <tr data-id="<%= a.id %>">
+            <td>
+              <a href="#" class="view-link" 
+                 data-id="<%= a.id %>"
+                 data-nome="<%= a.nome %>"
+                 data-email="<%= a.email %>"
+                 data-telefone="<%= a.telefone %>"
+                 data-cv="<%= a.cv_filename || '' %>"
+                 data-cvname="<%= a.original_cv_name || '' %>"
+                 data-created="<%= a.created_at %>"
+                 data-carta="<%= cartaEnc %>">
+                <%= a.nome %>
+              </a>
+            </td>
+            <td>
+              <% if (a.email) { %>
+                <a href="mailto:<%= a.email %>"><%= a.email %></a>
+              <% } else { %>
+                -
+              <% } %>
+            </td>
+            <td>
+              <%= a.telefone %>
+            </td>
+            <td>
+              <% if (a.cv_filename) { %>
+                <a href="/uploads/<%= a.cv_filename %>" title="<%= a.original_cv_name || a.cv_filename %>">
+                  <%= (a.original_cv_name && a.original_cv_name.length > 30) ? (a.original_cv_name.substring(0,27) + '...') : (a.original_cv_name || a.cv_filename) %>
+                </a>
+              <% } else { %>
+                -
+              <% } %>
+            </td>
+            <td>
+              <% if (a.created_at) { %>
+                <%= new Date(a.created_at).toLocaleString('pt-PT', { dateStyle: 'short', timeStyle: 'short' }) %>
+              <% } else { %>
+                -
+              <% } %>
+            </td>
+            <td style="white-space:nowrap">
+
+              <form method="post" action="/admin/delete/<%= a.id %>" onsubmit="return confirm('Delete applicant?');" style="display:inline-block">
+                <button type="submit" style="background:#e11; color:#fff; border:none; padding:6px 8px; border-radius:4px; cursor:pointer;">Delete</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } else { %>
+    <p>No applicants yet.</p>
+  <% } %>
+
+  <p><a href="/admin/logout">Logout</a></p>
+</main>
+
+<!-- Applicant detail modal -->
+<div id="app-modal" class="modal" aria-hidden="true" style="display:none; position:fixed; inset:0; align-items:center; justify-content:center; background:rgba(0,0,0,0.5); z-index:2000;">
+  <div class="modal-panel" role="dialog" aria-modal="true" style="background:#fff; padding:1rem 1.5rem; max-width:780px; width:94%; border-radius:8px; max-height:90vh; overflow:auto; position:relative;">
+    <button id="modal-close" aria-label="Fechar" style="position:absolute; right:0.75rem; top:0.5rem; background:transparent; border:none; font-size:1.2rem; cursor:pointer">✕</button>
+    <h2 id="modal-name" style="margin-top:0"></h2>
+    <div style="margin:0.5rem 0"><strong>Email:</strong> <span id="modal-email"></span></div>
+    <div style="margin:0.25rem 0"><strong>Telefone:</strong> <span id="modal-telefone"></span></div>
+    <div style="margin:0.25rem 0"><strong>Data:</strong> <span id="modal-created"></span></div>
+    <div style="margin:0.75rem 0"><strong>Carta de Apresentação:</strong>
+      <pre id="modal-carta" style="white-space:pre-wrap; background:#f7f7f7; padding:0.75rem; border-radius:6px; margin-top:0.5rem;"></pre>
+    </div>
+    <div id="modal-cv-link" style="margin-top:0.5rem"></div>
+  </div>
+</div>
+
+<script>
+  (function(){
+    const modal = document.getElementById('app-modal');
+    const closeBtn = document.getElementById('modal-close');
+    const nameEl = document.getElementById('modal-name');
+    const emailEl = document.getElementById('modal-email');
+    const telEl = document.getElementById('modal-telefone');
+    const dateEl = document.getElementById('modal-created');
+    const cartaEl = document.getElementById('modal-carta');
+    const cvContainer = document.getElementById('modal-cv-link');
+
+    function openWithDataset(ds){
+      nameEl.textContent = ds.nome || '';
+      emailEl.textContent = ds.email || '';
+      telEl.textContent = ds.telefone || '';
+      // format created date for display (if present)
+      if (ds.created) {
+        try {
+          dateEl.textContent = new Date(ds.created).toLocaleString('pt-PT', { dateStyle: 'short', timeStyle: 'short' });
+        } catch (e) {
+          dateEl.textContent = ds.created;
+        }
+      } else {
+        dateEl.textContent = '';
+      }
+      try{
+        cartaEl.textContent = ds.carta ? decodeURIComponent(ds.carta) : '';
+      }catch(e){ cartaEl.textContent = ds.carta || ''; }
+
+      // clear CV container
+      cvContainer.textContent = '';
+      if (ds.cv) {
+        const a = document.createElement('a');
+        a.href = '/uploads/' + ds.cv;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = 'Download CV';
+        cvContainer.appendChild(a);
+        if (ds.cvname) {
+          const div = document.createElement('div');
+          div.style.fontSize = '0.9em';
+          div.style.color = '#666';
+          div.textContent = ds.cvname;
+          cvContainer.appendChild(div);
+        }
+      } else {
+        cvContainer.textContent = '-';
+      }
+
+      modal.style.display = 'flex';
+      modal.setAttribute('aria-hidden','false');
+    }
+
+    function closeModal(){
+      modal.style.display = 'none';
+      modal.setAttribute('aria-hidden','true');
+    }
+
+    document.querySelectorAll('.view-link, .view-btn').forEach(el => {
+      el.addEventListener('click', function(e){
+        e.preventDefault();
+        openWithDataset(this.dataset);
+      });
+    });
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', function(e){ if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeModal(); });
+  })();
+</script>
+
+<%- include('partials/footer') %>

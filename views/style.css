@@ -1,0 +1,346 @@
+
+:root{
+	/* altura da navbar usada para ajustar padding e comportamento do scroll */
+	--nav-height: 4.5rem;
+}
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	scroll-behavior: smooth;
+}
+
+/* garante que quando usarmos anchors e scrollIntoView, o topo fique abaixo da navbar fixa */
+html {
+	scroll-padding-top: var(--nav-height);
+}
+
+.Navbar {
+	display: flex;
+	align-items: center; /* centra verticalmente o conteúdo dentro da navbar */
+	background-color: hsl(37, 56%, 40%);
+	padding: 0 1.5em;     /* padding horizontal apenas; altura controlada pela variável */
+	height: var(--nav-height);
+	color: white;
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	width: 100%;
+	z-index: 1000;        /* garante que a navbar fique acima do conteúdo */
+}
+
+.Navbar ul {
+	margin-left: 2em;
+	display: flex;
+	align-items: center;
+	list-style-type: none;
+	gap: 2em;
+
+}
+
+.Navbar li a{
+		color: white;
+}
+
+a {
+	cursor: pointer;
+	text-decoration: none;
+}
+
+.App-content {
+
+	text-align: center;
+	width: 100%;
+	/* garante espaço no topo igual à altura da navbar para que o conteúdo não fique escondido */
+	padding-top: var(--nav-height);
+}
+
+.App-content > * {
+
+		padding: 3rem;
+}
+
+
+.Início {
+	text-align: center;
+	display: flex;
+	font-size: 1.5em;
+	height: 70vh;
+	gap: 1rem;
+  
+	align-items: stretch;
+	width: 100%;
+	background-color: rgb(231, 231, 172);
+
+}
+
+
+.Meio {
+
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+  
+	align-items: center;
+	gap: 1rem;
+	min-height: 0; 
+}
+
+/* each direct child of .Meio becomes a flex item that fills available space */
+.Meio > * {
+	/* give each card a definite height so percentage heights work and
+		 so we can allocate space between the .card and the image using flex */
+	height: 48vh;             /* adjust to taste (viewport-based) */
+	min-height: 300px;        /* fall-back on small viewports */
+
+	min-height: 0;
+	width: 100%; 
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 1rem;    /* adjust as needed for inner spacing */
+	overflow: auto;   /* prevents content from pushing the box larger */
+	border: #282c34 solid 2px;
+	border-radius: 10px;
+}
+
+.Meio p, button {
+	font-size: large;
+}
+
+
+.Imagem {
+	width: 33.33%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 100%;
+	min-height: 0;
+	border-radius: 10px;
+	object-fit: cover;
+	object-position: 80%;
+}
+
+.SobreNos{
+		background-color: rgb(216, 141, 75);
+		height: 100vh;
+}
+
+
+.Carrossel{
+	/* container do carrossel: largura total da secção */
+	width: 80%;
+	margin: 0 auto;
+	overflow: hidden; /* esconde excesso vertical */
+	scroll-behavior: unset;
+}
+
+
+.CarrosselScroll{
+	display: flex;               /* items lado a lado */
+	gap: 3rem;                   /* espaçamento entre items */
+	align-items: stretch;
+	overflow-x: auto;            /* permite scroll horizontal */
+	overflow-y: hidden;
+	-webkit-overflow-scrolling: touch;
+	scrollbar-width: none;
+	/* we handle touch/pointer gestures in JS: disable browser gesture handling here */
+	touch-action: none;
+	-ms-touch-action: none;
+	-webkit-user-select: none; /* prevent text selection while dragging */
+	user-select: none;
+	width: auto;                 /* a track fica com tamanho do conteúdo */
+	padding: 1rem 0;
+	scroll-behavior: unset;
+}
+
+.Serviço{
+	/* cada item ocupa 1/2.5 do viewport => 2.5 items visíveis */
+	flex: 0 0 calc(80vw / 2.5);
+	max-width: calc(80vw / 2.5);
+	min-width: 240px;            /* garante legibilidade em ecrãs muito pequenos */
+	box-sizing: border-box;
+	scroll-snap-align: center;   /* quando fizer snap, centra o item */
+	/* tornar o conteúdo interno empilhado verticalmente, respetando a ordem do HTML */
+	display: flex;
+	flex-direction: column;
+	gap: 2rem;
+	align-items: stretch;
+	justify-content: flex-start;
+
+  
+}
+
+.card{
+    
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	justify-content: space-between;
+	padding: 2rem;
+	background-color: rgb(173, 188, 204);
+	border-radius: 10px;
+	/* allow the card to grow and occupy the remaining vertical space
+		 inside .Serviço so it becomes larger than the image */
+	flex: 1 1 auto;
+	overflow: auto; /* prevent content overflow from breaking layout */
+}
+
+
+.card button{
+	padding: 0.5rem 1rem;
+	border: none;
+	background-color: hsl(37, 56%, 20%);
+	color: white;
+	font-size: 1rem;
+	cursor: pointer;
+	border-radius: 10px;
+}
+
+.Serviço img{
+	display: block;
+	max-width: 100%;
+	height: auto;
+
+	max-height: 36%;
+	-webkit-user-drag: none;
+	border-radius: 10px;
+	object-fit:cover;
+	object-position: 0px 0px;
+}
+
+.FAQ {
+    
+		background-color: #e4d360;
+		height: calc(100vh - var(--nav-height));
+
+}
+
+.FAQ ul{
+	list-style-type: none;
+
+}
+
+.FAQ ul li:hover{
+		cursor: pointer;
+}
+
+
+.FAQ li i{
+	display: inline-block;
+	transition: transform 200ms ease;
+	transform-origin: center;
+}
+
+.FAQ p{
+	display: none;
+	margin: 0.25rem 0 0 0;
+}
+
+/* Recruitment modal styles */
+.recruit-actions { margin-top: 1rem; }
+.btn-candidatar {
+	background: hsl(37,56%,30%);
+	color: #fff;
+	border: none;
+	padding: 0.6rem 1rem;
+	border-radius: 8px;
+	cursor: pointer;
+}
+
+.recruit-modal {
+	position: fixed;
+	inset: 0;
+	display: none;
+	align-items: center;
+	justify-content: center;
+	background: rgba(0,0,0,0.45);
+	z-index: 2000;
+	padding: 1rem;
+}
+
+.recruit-modal.open { display: flex; }
+
+.recruit-panel {
+	background: #fff;
+	width: 100%;
+	max-width: 720px;
+	border-radius: 10px;
+	padding: 1.25rem 1.5rem;
+	position: relative;
+	box-shadow: 0 18px 50px rgba(2,6,23,0.25);
+	max-height: 90vh;
+	overflow: auto;
+}
+
+
+.recruit-close {
+	position: absolute;
+	right: 0.5rem;
+	top: 0.5rem;
+	background: transparent;
+	border: none;
+	font-size: 1.2rem;
+	cursor: pointer;
+}
+
+.recruit-panel h3 { margin-top: 0; margin-bottom: 0.75rem; }
+.recruit-panel label { text-align:left; display: block; margin-bottom: 0.75rem; font-size: 0.98rem; color: #111; }
+.recruit-panel input[type="text"],
+.recruit-panel input[type="email"],
+.recruit-panel input[type="tel"],
+.recruit-panel input[type="file"],
+.recruit-panel textarea {
+	width: 100%;
+	padding: 0.6rem 0.65rem;
+	margin-top: 0.35rem;
+	border: 1px solid rgba(0,0,0,0.12);
+	border-radius: 6px;
+	font-size: 0.95rem;
+}
+
+.recruit-actions-form { display:flex; gap:0.75rem; margin-top:0.5rem; }
+.btn-submit { background: hsl(37,56%,20%); color:#fff; border:none; padding:0.6rem 0.9rem; border-radius:6px; cursor:pointer; }
+.btn-cancel { background: transparent; border:1px solid rgba(0,0,0,0.08); padding:0.5rem 0.9rem; border-radius:6px; cursor:pointer; }
+.recruit-feedback { margin-top:0.75rem; font-size:0.95rem; color: #064e3b; }
+
+/* prevent background scrolling when modal open */
+body.recruit-open { overflow: hidden; }
+
+
+/* Footer styles */
+.App-footer{
+	background: hsl(37, 56%, 20%);
+	color: #fff;
+	padding: 2.5rem 1rem 1rem;
+	margin-top: 2rem;
+}
+.footer-container{
+	display: grid;
+	grid-template-columns: 1fr 1fr 1fr 1fr;
+	gap: 1.25rem;
+	max-width: 1100px;
+	margin: 0 auto 1rem;
+	align-items: start;
+}
+.footer-brand h3{ margin: 0 0 0.5rem 0; }
+.footer-brand p{ margin: 0; opacity: 0.9; }
+.footer-links ul{ list-style:none; padding:0; margin:0; }
+.footer-links a{ color: #fff; text-decoration:none; opacity:0.95; }
+.footer-contact address{ font-style: normal; line-height:1.5; }
+.footer-social .social-icons a{ color:#fff; margin-right:0.5rem; font-size:1.1rem; }
+.footer-bottom{ text-align:center; border-top: 1px solid rgba(255,255,255,0.06); padding-top:0.75rem; }
+.footer-bottom a{ color: #fff; text-decoration: underline; opacity:0.9; }
+
+@media (max-width: 800px){
+	.footer-container{ grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 480px){
+	.footer-container{ grid-template-columns: 1fr; }
+	.footer-brand{ text-align:center; }
+}
+

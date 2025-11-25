@@ -1,0 +1,6 @@
+uploads/
+data.db
+node_modules/
+.env
+public/Imagens/
+data.json

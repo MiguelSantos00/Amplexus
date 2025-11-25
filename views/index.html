@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <title>Amplexus</title>
+</head>
+<body>
+
+    <header class="App-header">
+        <nav class="Navbar">
+            <ul>
+                <li><a href="#Início">Início</a></li>
+                <li><a href="#SobreNos">Sobre nós</a></li>
+                <li><a href="#Serviços">Serviços</a></li>
+                <li><a href="#FAQ">Perguntas Frequentes(FAQ)</a></li>
+                <li><a href="#Recrutamento">Recrutamento</a></li>
+                <li><a href="#Contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="App-content">
+
+        <section class="Início" id="Início">
+            <img class='Imagem' src="/Imagens/cuidados.jpg" alt="">
+            <div class='Meio'>
+            <h1>Cuidados ao Domicilio</h1>
+            <p>Procura cuidados de saude personalizados no conforto do seu lar, na zona do Grande Porto</p>
+            <button>Contacto</button>
+            </div>
+            <img class='Imagem' src="/Imagens/cuidados.jpg" alt="">
+        </section>
+
+        <section class="SobreNos" id="SobreNos">
+            <h2>Sobre nós</h2>
+            <p>Somos uma equipa dedicada a fornecer cuidados de saúde ao domicílio, focada no bem-estar e conforto dos nossos pacientes.</p>
+        </section>
+
+        <section class="Serviços" id="Serviços">
+            <h2>Os Nossos Serviços de Apoio</h2>
+            <div class="Carrossel">
+                <div class="CarrosselScroll">
+                    <div class="Serviço">
+                        <div class="card">
+                            <h3>Cuidados Básicos</h3>
+                            <p>Serviços de saúde e apoio prestados diretamente na residência do paciente por profissionais qualificados,
+                                com o objetivo de assegurar assistência nas atividades diárias
+                            </p>
+                            <button>Ver Detalhes</button>
+                        </div>
+                        <img src="/Imagens/cuidados.jpg" alt="">
+                    </div>
+                    <div class="Serviço">
+                        <img src="/Imagens/cuidados.jpg" alt="">
+                        <div class="card">
+                            <h3>Enfermagem</h3>
+                            <p>Cuidados de saúde prestados por enfermeiros qualificados diretamente na residência do paciente.</p>
+                            <button>Ver Detalhes</button>
+                        </div>
+                    </div>
+                    <div class="Serviço">
+                        <div class="card">
+                            <h3>Serviços de Higiene</h3>
+                            <p>Serviços de higiene pessoal prestados por profissionais qualificados a pessoas não autonomas,
+                                garantindo cuidados adequados à sua limpeza e conforto.
+                            </p>
+                            <button>Ver Detalhes</button>
+                        </div>
+                        <img src="/Imagens/cuidados.jpg" alt="">
+                    </div>
+                    <div class="Serviço">
+                        <img src="/Imagens/cuidados.jpg" alt="">
+                        <div class="card">
+                            <h3>Estimulação Cognitiva e Motora</h3>
+                            <p>Serviços especializados que visam manter, recuperar ou melhorar as capacidades físicas e mentais,
+                                prevenindo o declínio funcional.
+                            </p>
+                            <button>Ver Detalhes</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="FAQ" id="FAQ">
+            <h2>Perguntas Frequentes</h2>
+            <ul>
+                <li class="pergunta1">
+                    <button class="faq-toggle" aria-expanded="false">
+                        <span class="faq-question">Quais são os serviços oferecidos?</span>
+                        <i class="fa fa-angle-down" aria-hidden="true"></i>
+                    </button>
+                    <p class="faq-answer">Oferecemos uma variedade de serviços de cuidados de saúde ao domicílio, incluindo enfermagem, fisioterapia e cuidados pessoais.</p>
+                </li>
+
+                <li class="pergunta2">
+                    <button class="faq-toggle" aria-expanded="false">
+                        <span class="faq-question">Como posso agendar uma consulta?</span>
+                        <i class="fa fa-angle-down" aria-hidden="true"></i>
+                    </button>
+                    <p class="faq-answer">Você pode agendar uma consulta entrando em contato conosco pelo telefone ou através do nosso site.</p>
+                </li>
+
+            </ul>
+        </section>
+
+        <section class="Recrutamento" id="Recrutamento">
+            <h2>Recrutamento</h2>
+            <p>Estamos sempre à procura de profissionais dedicados para se juntarem à nossa equipa. Se está interessado, entre em contacto connosco!</p>
+            <div class="recruit-actions">
+                <button id="open-recruit" class="btn-candidatar">Candidatar‑se</button>
+            </div>
+
+            <div id="recruit-modal" class="recruit-modal" aria-hidden="true">
+                <div class="recruit-panel" role="dialog" aria-modal="true" aria-labelledby="recruit-title">
+                    <button class="recruit-close" id="recruit-close" aria-label="Fechar">✕</button>
+                    <h3 id="recruit-title">Candidatura</h3>
+                    <form id="recruit-form" method="post" action="/apply" enctype="multipart/form-data">
+                        <label>
+                            Nome completo
+                            <input type="text" name="nome" required placeholder="Seu nome completo">
+                        </label>
+
+                        <label>
+                            Email
+                            <input type="email" name="email" required placeholder="seu@exemplo.com">
+                        </label>
+
+                        <label>
+                            Telefone
+                            <input type="tel" name="telefone" placeholder="+351 9xx xxx xxx">
+                        </label>
+
+                        <label>
+                            Carta de apresentação
+                            <textarea name="carta" rows="5" placeholder="Fale-nos brevemente sobre si..."></textarea>
+                        </label>
+
+                        <label>
+                            Anexar CV (opcional)
+                            <input type="file" name="cv" accept=".pdf,.doc,.docx">
+                        </label>
+
+                        <div class="recruit-actions-form">
+                            <button type="submit" class="btn-submit">Enviar candidatura</button>
+                            <button type="button" class="btn-cancel" id="recruit-cancel">Cancelar</button>
+                        </div>
+                        <div id="recruit-feedback" class="recruit-feedback" aria-live="polite"></div>
+                    </form>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="Contacto" id="Contacto">
+            <h2>Contacto</h2>
+            <p>Se tiver alguma dúvida ou questão, não hesite em entrar em contacto connosco através do nosso formulário online ou pelo telefone.</p>
+        </section>
+
+    </div>    
+    
+    <footer class="App-footer" role="contentinfo">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3>Amplexus</h3>
+                <p>Cuidados de saúde ao domicílio com qualidade e confiança.</p>
+            </div>
+
+            <nav class="footer-links" aria-label="Links rápidos">
+                <ul>
+                    <li><a href="#Início">Início</a></li>
+                    <li><a href="#SobreNos">Sobre nós</a></li>
+                    <li><a href="#Serviços">Serviços</a></li>
+                    <li><a href="#Recrutamento">Recrutamento</a></li>
+                    <li><a href="#FAQ">FAQ</a></li>
+                </ul>
+            </nav>
+
+            <div class="footer-contact">
+                <h4>Contacto</h4>
+                <address>
+                    <div>Rua Exemplo 123, Porto</div>
+                    <div>Tel: <a href="tel:+351913000000">+351 913 000 000</a></div>
+                    <div>Email: <a href="mailto:info@amplexus.pt">info@amplexus.pt</a></div>
+                </address>
+            </div>
+
+            <div class="footer-social">
+                <h4>Siga-nos</h4>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook"><i class="fa fa-facebook"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fa fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <small>&copy; 2025 Amplexus. Todos os direitos reservados. <span class="sep">|</span> <a href="#">Política de Privacidade</a></small>
+        </div>
+    </footer>
+
+    <script src="/Scripts/DragScroll.js"></script>
+    <script src="/Scripts/FAQ.js"></script>
+    <script src="/Scripts/Recrutamento.js"></script>
+</body>
+</html>
